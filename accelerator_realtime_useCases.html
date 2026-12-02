@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Adobe Target AI Accelerators — Real-Time Use Cases</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f6f8;color:#172033}
+  .deck{max-width:1180px;margin:0 auto;padding:34px 28px}
+  .hero{background:#111827;color:white;border-radius:18px;padding:42px 48px;margin-bottom:22px}
+  .eyebrow{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;opacity:.7}
+  h1{font-size:38px;line-height:1.12;margin:10px 0}
+  h2{font-size:28px;margin:0 0 18px}
+  h3{font-size:19px;margin:0 0 10px}
+  p{font-size:16px;line-height:1.55}
+  .hero p{max-width:850px;color:#d7dce5}
+  .tag{display:inline-block;background:#e5e7eb;color:#111827;border-radius:999px;padding:7px 12px;margin:4px 4px 0 0;font-size:12px;font-weight:bold}
+  section{background:white;border-radius:18px;padding:30px 34px;margin:22px 0;box-shadow:0 4px 18px rgba(20,30,50,.07)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{border:1px solid #e2e6eb;border-radius:14px;padding:20px;background:#fbfcfd}
+  .accent{border-left:5px solid #2563eb}
+  .problem{border-left:5px solid #dc2626}
+  .solution{border-left:5px solid #16a34a}
+  .warn{border-left:5px solid #d97706}
+  .flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin:20px 0}
+  .step{flex:1 1 150px;min-width:145px;border:1px solid #d9dee6;border-radius:12px;padding:16px;background:#f9fafb;position:relative}
+  .step .num{font-size:12px;font-weight:bold;color:#6b7280}
+  .step strong{display:block;margin:7px 0;font-size:15px}
+  .arrow{display:flex;align-items:center;font-size:25px;color:#9ca3af}
+  .quote{font-size:21px;font-weight:bold;line-height:1.45;padding:20px 24px;border-radius:12px;background:#f3f4f6;margin:18px 0}
+  .chat{display:flex;flex-direction:column;gap:12px;margin-top:15px}
+  .bubble{padding:14px 18px;border-radius:14px;max-width:82%;line-height:1.45}
+  .user{background:#e8eefc;align-self:flex-end}
+  .ai{background:#eef7ef;align-self:flex-start}
+  .label{font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:.7px;color:#6b7280;margin-bottom:5px}
+  table{width:100%;border-collapse:collapse;margin-top:14px}
+  th,td{border:1px solid #e1e5ea;padding:12px;text-align:left;font-size:14px;line-height:1.4}
+  th{background:#f0f2f5}
+  .big{font-size:25px;font-weight:bold}
+  .center{text-align:center}
+  .takeaway{background:#111827;color:white;border-radius:14px;padding:24px}
+  .takeaway p{color:#d7dce5}
+  code{background:#f1f3f5;padding:2px 5px;border-radius:4px}
+  @media(max-width:800px){.grid,.grid3{grid-template-columns:1fr}.hero{padding:30px 25px}.arrow{display:none}.deck{padding:18px 12px}}
+  @media print{body{background:white}.section{box-shadow:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <div class="hero">
+    <div class="eyebrow">Custom Adobe Target AI Accelerators</div>
+    <h1>Two Real-Time Use Cases</h1>
+    <p>A simple business story to explain exactly what our custom accelerators are trying to solve — without starting with technical architecture.</p>
+    <span class="tag">Experiment Copilot</span>
+    <span class="tag">Audience Advisor</span>
+    <span class="tag">Our LLM</span>
+    <span class="tag">MCP + Target</span>
+  </div>
+
+  <section>
+    <h2>The Big Picture</h2>
+    <div class="quote">Business teams know the outcome they want. Adobe Target knows how to execute. Our custom accelerator connects the two by adding Target-aware intelligence.</div>
+    <div class="grid">
+      <div class="card problem">
+        <h3>Today</h3>
+        <p>Business requirement → Target specialist interprets it → searches existing assets → decides audience/activity/KPI → configures → validates → fixes → launches.</p>
+      </div>
+      <div class="card solution">
+        <h3>With our accelerator</h3>
+        <p>Business requirement → our LLM understands intent → accelerator checks real Target context → recommends → validates → asks for approval → MCP executes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Use Case 1 — Target Experiment Copilot</h2>
+    <div class="card accent">
+      <div class="label">Business situation</div>
+      <p class="big">“I want to increase Dark Romance book purchases from returning mobile visitors on book pages.”</p>
+      <p>The business user has stated the <b>business outcome</b>, but not the complete Target configuration.</p>
+    </div>
+
+    <h3 style="margin-top:26px">What is difficult today?</h3>
+    <div class="grid3">
+      <div class="card"><b>Which activity?</b><p>A/B test, XT or another approach?</p></div>
+      <div class="card"><b>Which audience?</b><p>Does the right audience already exist?</p></div>
+      <div class="card"><b>Which KPI?</b><p>What should be the primary success metric?</p></div>
+      <div class="card"><b>Any conflict?</b><p>Is another live activity targeting similar visitors?</p></div>
+      <div class="card"><b>Is it valid?</b><p>Does the proposed configuration satisfy governance and Target requirements?</p></div>
+      <div class="card"><b>Who decides?</b><p>A Target specialist often has to connect all these decisions.</p></div>
+    </div>
+
+    <h3 style="margin-top:26px">Real-time accelerator workflow</h3>
+    <div class="flow">
+      <div class="step"><span class="num">01</span><strong>Business request</strong>Increase Dark Romance purchases.</div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">02</span><strong>LLM understands intent</strong>Extract objective, category, device, visitor and page context.</div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">03</span><strong>Check Target</strong>MCP retrieves actual audiences and activities.</div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">04</span><strong>Recommend</strong>Propose audience, activity type, experience and KPI.</div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">05</span><strong>Validate</strong>Check conflicts, rules and configuration.</div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">06</span><strong>Approve & execute</strong>User approves; MCP creates the activity.</div>
+    </div>
+
+    <h3>Example: the accelerator finds an existing audience</h3>
+    <table>
+      <tr><th>Existing Target audience</th><th>What the accelerator concludes</th></tr>
+      <tr><td>Mobile Visitors</td><td>Relevant device signal.</td></tr>
+      <tr><td>Returning Visitors</td><td>Relevant visitor behavior.</td></tr>
+      <tr><td>Dark Romance Visitors</td><td>Relevant category intent.</td></tr>
+      <tr><td><b>Returning Mobile Dark Romance Visitors</b></td><td><b>Strong candidate — reuse instead of creating another audience.</b></td></tr>
+    </table>
+
+    <div class="chat">
+      <div class="bubble user"><div class="label">Business user</div>Create an experiment to increase Dark Romance purchases for returning mobile visitors.</div>
+      <div class="bubble ai"><div class="label">Experiment Copilot</div>I found an existing audience: <b>Returning Mobile Dark Romance Visitors</b>. I also checked current activities. One live activity has overlapping targeting. Review is required before creating a competing experiment.</div>
+      <div class="bubble ai"><div class="label">Recommendation</div>Proposed A/B test: Control vs personalized Dark Romance CTA. Primary KPI: purchase conversion. No execution will occur until you approve the configuration.</div>
+    </div>
+
+    <div class="takeaway" style="margin-top:22px">
+      <h3>What are we actually solving?</h3>
+      <p><b>Not:</b> “How do we automate Target UI clicks?”</p>
+      <p><b>Instead:</b> “How do we translate a business objective into a Target-ready experiment using the customer's actual Target configuration, while detecting conflicts and reducing rework?”</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Use Case 2 — Target Audience Advisor</h2>
+    <div class="card accent">
+      <div class="label">Business situation</div>
+      <p class="big">“Which audience should I use to promote Dark Romance books?”</p>
+      <p>This time, the business problem is not activity creation. It is deciding <b>who should be targeted</b>.</p>
+    </div>
+
+    <h3 style="margin-top:26px">Why is this a real problem?</h3>
+    <div class="grid3">
+      <div class="card"><b>Audience sprawl</b><p>Many audiences can accumulate over time.</p></div>
+      <div class="card"><b>Overlap</b><p>Two audiences may contain almost the same users.</p></div>
+      <div class="card"><b>Reuse</b><p>An appropriate audience may already exist.</p></div>
+      <div class="card"><b>Performance</b><p>Historical results can help rank candidates when data is available.</p></div>
+      <div class="card"><b>Cross-product signals</b><p>AEP/RT-CDP may already contain a governed segment.</p></div>
+      <div class="card"><b>Data availability</b><p>The requested targeting rule may require signals that do not exist.</p></div>
+    </div>
+
+    <h3 style="margin-top:26px">Real-time accelerator workflow</h3>
+    <div class="flow">
+      <div class="step"><span class="num">01</span><strong>Business objective</strong>Promote Dark Romance books.</div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">02</span><strong>Find candidates</strong>Retrieve Target audience inventory.</div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">03</span><strong>Compare</strong>Evaluate rules, usage and overlap.</div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">04</span><strong>Add evidence</strong>Use A4T/Analytics or AEP data where available.</div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">05</span><strong>Recommend</strong>Rank the best existing or new audience.</div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">06</span><strong>Approve</strong>Reuse/create only after user confirmation.</div>
+    </div>
+
+    <h3>Example: audience overlap</h3>
+    <table>
+      <tr><th>Audience</th><th>Size</th><th>Overlap</th></tr>
+      <tr><td>Returning Dark Romance Visitors</td><td>80,000</td><td>—</td></tr>
+      <tr><td>Returning Mobile Visitors</td><td>100,000</td><td>75,000</td></tr>
+      <tr><td><b>Overlap rate</b></td><td>—</td><td><b>93.75%</b></td></tr>
+    </table>
+    <p class="warn card">The accelerator can flag this as a potential redundancy instead of automatically creating another highly similar audience.</p>
+
+    <h3>Example: performance-backed recommendation</h3>
+    <table>
+      <tr><th>Audience</th><th>Example historical purchase conversion</th></tr>
+      <tr><td>Mobile Visitors</td><td>2.1%</td></tr>
+      <tr><td>Returning Visitors</td><td>3.0%</td></tr>
+      <tr><td>Dark Romance Visitors</td><td>3.8%</td></tr>
+      <tr><td><b>Returning Dark Romance Visitors</b></td><td><b>4.7%</b></td></tr>
+    </table>
+
+    <div class="chat">
+      <div class="bubble user"><div class="label">Business user</div>Which audience should I use to promote Dark Romance books?</div>
+      <div class="bubble ai"><div class="label">Audience Advisor</div>I found four relevant audiences. <b>Returning Dark Romance Visitors</b> has the strongest objective alignment and the highest available historical purchase-conversion rate in this example.</div>
+      <div class="bubble ai"><div class="label">Recommendation</div>Reuse the existing audience rather than creating a duplicate. If an equivalent AEP/RT-CDP segment exists, I will surface it as an additional option.</div>
+    </div>
+
+    <div class="takeaway" style="margin-top:22px">
+      <h3>What are we actually solving?</h3>
+      <p><b>Not:</b> “How do we create audiences faster?”</p>
+      <p><b>Instead:</b> “How do we select the right audience using actual Target inventory, overlap, historical evidence and available customer data — and avoid unnecessary audience duplication?”</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>How the Two Use Cases Connect</h2>
+    <div class="quote">One business objective can trigger both intelligence layers.</div>
+    <div class="flow">
+      <div class="step"><span class="num">BUSINESS</span><strong>“Increase Dark Romance purchases.”</strong></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">WHO?</span><strong>Audience Advisor</strong>Find/recommend the best audience.</div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">WHAT?</span><strong>Experiment Copilot</strong>Recommend the experiment.</div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">SAFE?</span><strong>Validation</strong>Check rules and conflicts.</div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">EXECUTE</span><strong>MCP + Target</strong>Execute after human approval.</div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Audience Advisor</h3>
+        <p><b>Question:</b> Who should we target?</p>
+        <p><b>Output:</b> Recommended reusable/new audience with evidence.</p>
+      </div>
+      <div class="card">
+        <h3>Experiment Copilot</h3>
+        <p><b>Question:</b> What should we test?</p>
+        <p><b>Output:</b> Recommended activity, experience, KPI and validated configuration.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why This Is a Custom Accelerator — Not a Generic AI Agent</h2>
+    <table>
+      <tr><th>Generic AI</th><th>Our custom accelerator</th></tr>
+      <tr><td>“Returning Dark Romance visitors sound like a good audience.”</td><td>“This existing audience matches the objective; here is its actual Target definition and available performance evidence.”</td></tr>
+      <tr><td>Suggests a generic A/B test.</td><td>Checks current Target activities and recommends a configuration based on actual tenant context.</td></tr>
+      <tr><td>May not know whether an audience exists.</td><td>Retrieves the actual audience inventory through controlled tools.</td></tr>
+      <tr><td>May give an unsupported performance claim.</td><td>Uses A4T/Analytics only when evidence is available and explicitly reports dependencies.</td></tr>
+      <tr><td>LLM judgment is not a validation layer.</td><td>Uses deterministic rules before any Target write operation.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>The Simple Message for the Team</h2>
+    <div class="grid">
+      <div class="card accent">
+        <h3>Experiment Copilot</h3>
+        <p class="big">“Given my business objective, what Target experiment should I run — and is it safe to launch?”</p>
+      </div>
+      <div class="card accent">
+        <h3>Audience Advisor</h3>
+        <p class="big">“Given my business objective, who should I target — and should I reuse or create an audience?”</p>
+      </div>
+    </div>
+    <div class="takeaway" style="margin-top:22px">
+      <h3>The core idea</h3>
+      <p>We are not building AI that merely <b>knows Adobe Target</b>. We are building AI that can understand <b>how our organization uses Adobe Target</b>, reason over the customer's actual configuration and evidence, explain its recommendation, validate it, and then execute through governed MCP tools.</p>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

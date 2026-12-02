@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Experiment Copilot — PRH Hypothesis to Target Execution</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --ink:#172033;--muted:#5b6575;--line:#dfe4ea;--bg:#f4f6f8;--white:#fff;
+  --blue:#2563eb;--blue2:#e8eefc;--green:#15803d;--green2:#eaf7ee;
+  --red:#dc2626;--red2:#fff0f0;--amber:#b45309;--amber2:#fff7e8;
+  --purple:#7c3aed;--purple2:#f1ebff;
+}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif}
+.deck{max-width:1240px;margin:auto;padding:28px}
+.hero{background:linear-gradient(135deg,#111827,#24324a);color:#fff;border-radius:22px;padding:42px 46px;margin-bottom:20px}
+.eyebrow{text-transform:uppercase;letter-spacing:1.7px;font-size:12px;opacity:.72;font-weight:700}
+h1{font-size:42px;line-height:1.08;margin:10px 0 12px}
+h2{font-size:29px;margin:0 0 18px}
+h3{font-size:18px;margin:0 0 9px}
+p{font-size:15px;line-height:1.55;margin:8px 0}
+.hero p{color:#d7dce5;max-width:930px;font-size:17px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.pill{padding:7px 11px;border-radius:999px;background:#ffffff18;border:1px solid #ffffff2b;font-size:12px;font-weight:700}
+section{background:#fff;border-radius:20px;padding:30px 34px;margin:20px 0;box-shadow:0 5px 20px rgba(20,30,50,.07)}
+.section-no{font-size:12px;color:var(--blue);font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{border:1px solid var(--line);border-radius:15px;padding:19px;background:#fbfcfd}
+.problem{border-left:5px solid var(--red);background:var(--red2)}
+.solution{border-left:5px solid var(--green);background:var(--green2)}
+.accent{border-left:5px solid var(--blue)}
+.warn{border-left:5px solid var(--amber);background:var(--amber2)}
+.purple{border-left:5px solid var(--purple);background:var(--purple2)}
+.quote{font-size:20px;font-weight:750;line-height:1.45;background:#f1f3f5;border-radius:14px;padding:19px 22px;margin:15px 0}
+.big{font-size:23px;font-weight:750;line-height:1.35}
+.muted{color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}
+.flow{display:flex;align-items:stretch;gap:9px;flex-wrap:wrap;margin:18px 0}
+.step{flex:1 1 145px;min-width:140px;border:1px solid var(--line);border-radius:13px;padding:15px;background:#fafbfc}
+.step .num{font-size:11px;font-weight:800;color:#6b7280}
+.step strong{display:block;margin:6px 0;font-size:14px}
+.arrow{display:flex;align-items:center;color:#9ca3af;font-size:24px}
+.hypo{display:grid;grid-template-columns:115px 1fr;gap:0;border:1px solid var(--line);border-radius:15px;overflow:hidden;margin:16px 0}
+.hypo>div{padding:16px;border-bottom:1px solid var(--line)}
+.hypo>div:nth-last-child(-n+2){border-bottom:0}
+.hypo .label{font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.8px;background:#f0f2f5}
+.prompt{background:#111827;color:#fff;border-radius:15px;padding:21px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.55;white-space:pre-wrap}
+.chat{display:flex;flex-direction:column;gap:11px}
+.bubble{padding:13px 17px;border-radius:14px;max-width:88%;line-height:1.45;font-size:14px}
+.user{align-self:flex-end;background:var(--blue2)}
+.ai{align-self:flex-start;background:var(--green2)}
+.label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:#6b7280;margin-bottom:5px}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{border:1px solid var(--line);padding:11px;text-align:left;font-size:13px;line-height:1.4;vertical-align:top}
+th{background:#eef1f4}
+.kpi{font-size:29px;font-weight:800}
+.ui{border:1px solid #cfd6df;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 10px 25px rgba(20,30,50,.1)}
+.browser{height:34px;background:#eef1f4;display:flex;align-items:center;padding:0 12px;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:#b7bec8}
+.ui-body{display:grid;grid-template-columns:190px 1fr;min-height:360px}
+.sidebar{background:#111827;color:#d8dee8;padding:18px 13px}
+.navtitle{font-weight:800;color:#fff;margin-bottom:18px}
+.navitem{padding:9px 10px;border-radius:8px;font-size:12px;margin:3px 0}
+.navitem.active{background:#27344b;color:#fff}
+.mainui{padding:20px;background:#f7f8fa}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.button{background:var(--blue);color:#fff;padding:9px 13px;border-radius:8px;font-size:12px;font-weight:700}
+.input{background:#fff;border:1px solid #d7dce3;border-radius:10px;padding:13px;font-size:12px;color:#667085}
+.ui-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:13px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}
+.badge{display:inline-block;font-size:10px;font-weight:800;padding:4px 7px;border-radius:999px;background:#eaf7ee;color:#166534}
+.arch{display:grid;grid-template-columns:1fr 1.15fr 1fr 1fr;gap:10px;align-items:center}
+.archbox{border:1px solid var(--line);border-radius:14px;padding:17px;text-align:center;background:#fbfcfd}
+.archbox strong{display:block;margin:7px 0}
+.archarrow{text-align:center;font-size:25px;color:#9ca3af}
+.value{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.value .card{text-align:center}
+.takeaway{background:#111827;color:#fff;border-radius:15px;padding:22px}
+.takeaway p{color:#d7dce5}
+.footer{font-size:11px;color:#7b8491;text-align:center;padding:8px}
+@media(max-width:900px){
+ .grid,.grid3,.ui-grid,.arch,.value{grid-template-columns:1fr}
+ .arrow{display:none}.ui-body{grid-template-columns:1fr}.sidebar{display:none}
+}
+@media print{body{background:#fff}section{box-shadow:none;break-inside:avoid}.hero{break-after:avoid}}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<header class="hero">
+  <div class="eyebrow">Custom Adobe Target AI Accelerator • Self-contained concept deck</div>
+  <h1>From PRH Use Case Hypothesis to AI-Assisted Experiment</h1>
+  <p>How Experiment Copilot and Audience Advisor can turn a business hypothesis into a validated, Target-ready experiment — with human approval before execution.</p>
+  <div class="pills">
+    <span class="pill">PRH example</span><span class="pill">Experiment Copilot</span>
+    <span class="pill">Audience Advisor</span><span class="pill">Our LLM</span><span class="pill">MCP + Adobe Target</span>
+  </div>
+</header>
+
+<section>
+  <div class="section-no">01 • Current problem-statement & impact</div>
+  <h2>Start with the PRH hypothesis — not the technology</h2>
+  <div class="hypo">
+    <div class="label">If…</div><div><b>We change the colour of the “99p deals” tab</b> within the Global Navigation bar.</div>
+    <div class="label">Then…</div><div>We will see a <b>higher CTR to the 99p deals page</b>.</div>
+    <div class="label">Because…</div><div>Currently the colour and styling blend in with other navigation tabs and do not grab attention in the way a sale or promotion page should.</div>
+  </div>
+  <div class="grid">
+    <div class="card problem">
+      <h3>Where the friction starts today</h3>
+      <p>The hypothesis is business-readable, but it is not yet a complete Adobe Target configuration. Someone still needs to translate it into activity type, location, audience, experience, KPI, traffic strategy and governance checks.</p>
+    </div>
+    <div class="card">
+      <h3>Why this matters</h3>
+      <p>Every translation step creates dependency on Target specialists, manual searching of existing assets, rework, configuration errors and slower experiment velocity.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:24px">Today: business intent → specialist interpretation → configuration</h3>
+  <div class="flow">
+    <div class="step"><strong>Business hypothesis</strong>PRH statement</div><div class="arrow">→</div>
+    <div class="step"><strong>Interpret</strong>Decide what Target needs</div><div class="arrow">→</div>
+    <div class="step"><strong>Search</strong>Find audiences / activities / assets</div><div class="arrow">→</div>
+    <div class="step"><strong>Configure</strong>Build and validate manually</div><div class="arrow">→</div>
+    <div class="step"><strong>Launch</strong>Resolve issues and execute</div>
+  </div>
+</section>
+
+<section>
+  <div class="section-no">02 • Objective & how to achieve it</div>
+  <h2>Objective: shorten the path from “what we want to learn” to “ready to test”</h2>
+  <div class="quote">Business teams should describe the outcome. The copilot should reason over the real Target context, explain its recommendation, validate it, and prepare execution.</div>
+  <div class="grid3">
+    <div class="card accent"><h3>Understand</h3><p>Extract the hypothesis, target metric, page/location, experience change, audience intent and constraints.</p></div>
+    <div class="card solution"><h3>Ground</h3><p>Use controlled tools to retrieve actual Target audiences, activities and relevant customer context instead of guessing.</p></div>
+    <div class="card purple"><h3>Recommend</h3><p>Convert the hypothesis into a proposed experiment and show evidence, assumptions and gaps.</p></div>
+    <div class="card warn"><h3>Validate</h3><p>Run deterministic checks for conflicts, required fields, governance and configuration consistency.</p></div>
+    <div class="card"><h3>Approve</h3><p>Keep the human in control: no Target write operation occurs without explicit approval.</p></div>
+    <div class="card solution"><h3>Execute</h3><p>Use governed MCP tools to create or update the approved Target configuration.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-no">03 • Proposed solution</div>
+  <h2>Two intelligence layers, one governed flow</h2>
+  <div class="grid">
+    <div class="card accent">
+      <h3>Experiment Copilot</h3>
+      <p><b>Question:</b> “Given my business hypothesis, what Target experiment should I run — and is it safe to launch?”</p>
+      <p><b>Output:</b> activity type, audience, experience, KPI, validation findings and execution-ready configuration.</p>
+    </div>
+    <div class="card purple">
+      <h3>Audience Advisor</h3>
+      <p><b>Question:</b> “Who should I target — and should I reuse or create an audience?”</p>
+      <p><b>Output:</b> ranked audience candidates with definitions, overlap, evidence and reuse/create recommendation.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:24px">Solution flow summary</h3>
+  <div class="flow">
+    <div class="step"><span class="num">01</span><strong>PRH hypothesis</strong>“Make 99p deals more noticeable.”</div><div class="arrow">→</div>
+    <div class="step"><span class="num">02</span><strong>LLM intent extraction</strong>Turn business language into Target concepts.</div><div class="arrow">→</div>
+    <div class="step"><span class="num">03</span><strong>Target context</strong>MCP retrieves real audiences, activities and configuration.</div><div class="arrow">→</div>
+    <div class="step"><span class="num">04</span><strong>Recommend + evidence</strong>Explain the proposed test and why.</div><div class="arrow">→</div>
+    <div class="step"><span class="num">05</span><strong>Validate</strong>Detect conflicts and rule violations.</div><div class="arrow">→</div>
+    <div class="step"><span class="num">06</span><strong>Approve → execute</strong>Human approval, then governed MCP write.</div>
+  </div>
+  <div class="takeaway"><h3>Tech-stack support</h3><p><b>Our LLM</b> handles intent and reasoning • <b>MCP</b> provides controlled access to Target capabilities • <b>Adobe Target</b> remains the system of execution • <b>Analytics / A4T / AEP / RT-CDP</b> can supply evidence where available • <b>Deterministic validation</b> sits between recommendation and write operations.</p></div>
+</section>
+
+<section>
+  <div class="section-no">04 • Manual vs AI-generated hypothesis flow</div>
+  <h2>From the PRH example: what the AI needs as a prompt</h2>
+  <div class="grid">
+    <div class="card problem">
+      <h3>Manual flow</h3>
+      <div class="flow">
+        <div class="step"><strong>Read PRH</strong>Interpret “more attention”</div><div class="arrow">→</div>
+        <div class="step"><strong>Decide setup</strong>Activity / location / audience</div><div class="arrow">→</div>
+        <div class="step"><strong>Search Target</strong>Find existing assets</div><div class="arrow">→</div>
+        <div class="step"><strong>Build</strong>Configure variants + KPI</div><div class="arrow">→</div>
+        <div class="step"><strong>Validate</strong>Check conflicts manually</div>
+      </div>
+    </div>
+    <div class="card solution">
+      <h3>AI-assisted flow</h3>
+      <div class="flow">
+        <div class="step"><strong>Prompt</strong>PRH + business context</div><div class="arrow">→</div>
+        <div class="step"><strong>Extract</strong>Hypothesis components</div><div class="arrow">→</div>
+        <div class="step"><strong>Ground</strong>Query actual Target context</div><div class="arrow">→</div>
+        <div class="step"><strong>Draft</strong>Experiment + evidence</div><div class="arrow">→</div>
+        <div class="step"><strong>Validate</strong>Return blockers / approval</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:24px">Recommended prompt sample</h3>
+  <div class="prompt">You are an Adobe Target Experiment Copilot.
+
+Business hypothesis:
+IF we change the colour of the “99p deals” tab within the Global Navigation bar,
+THEN we expect a higher CTR to the 99p deals page,
+BECAUSE the current styling blends into the other navigation tabs and does not attract attention like a sale/promotion page.
+
+Your task:
+1. Convert this PRH use case into a Target-ready experiment proposal.
+2. Identify the likely activity type, location, audience, experience/control, treatment and primary KPI.
+3. Search the available Target context before recommending creation. Reuse existing audiences or activities where appropriate.
+4. Flag any targeting overlap, conflicting live activity, missing data or governance issue.
+5. Clearly separate facts retrieved from Target from assumptions.
+6. Do not execute or write to Target.
+7. Return: hypothesis summary, proposed setup, evidence, validation findings, open questions and approval-ready next step.</div>
+
+  <h3 style="margin-top:22px">Expected AI output for this hypothesis</h3>
+  <div class="chat">
+    <div class="bubble user"><div class="label">Business user</div>Turn this PRH use case into a Target experiment: make the “99p deals” navigation tab more noticeable and measure whether CTR to the 99p deals page improves.</div>
+    <div class="bubble ai"><div class="label">Experiment Copilot</div><b>Proposed hypothesis:</b> changing the tab colour will increase CTR to the 99p deals page. <b>Primary KPI:</b> CTR to the 99p deals destination. <b>Experience:</b> Control = current tab styling; Treatment = proposed high-attention styling. I will verify the relevant location, audience and existing activities in Target before recommending execution.</div>
+    <div class="bubble ai"><div class="label">Validation</div><b>Approval required.</b> I found/need to verify any live activity targeting the same navigation location and audience. No configuration will be written until the proposed setup is reviewed and approved.</div>
+  </div>
+</section>
+
+<section>
+  <div class="section-no">05 • Web app / pages & sample UI</div>
+  <h2>What the user sees: a business-first copilot, not a Target admin screen</h2>
+  <div class="ui">
+    <div class="browser"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    <div class="ui-body">
+      <aside class="sidebar">
+        <div class="navtitle">Experiment Hub</div>
+        <div class="navitem active">Experiment Copilot</div>
+        <div class="navitem">Audience Advisor</div>
+        <div class="navitem">Experiments</div>
+        <div class="navitem">Validation</div>
+        <div class="navitem">Activity history</div>
+      </aside>
+      <main class="mainui">
+        <div class="topbar"><div><b>New experiment from hypothesis</b><div class="small">PRH → recommendation → approval</div></div><span class="button">Run analysis</span></div>
+        <div class="input">If we change the colour of the “99p deals” tab in Global Navigation, then CTR to the 99p deals page should increase because the current styling does not stand out.</div>
+        <div class="ui-grid" style="margin-top:13px">
+          <div class="panel">
+            <h3>Copilot recommendation <span class="badge">Ready for review</span></h3>
+            <p><b>Activity:</b> A/B test</p>
+            <p><b>Location:</b> Global Navigation → 99p deals tab</p>
+            <p><b>Control:</b> Current styling</p>
+            <p><b>Treatment:</b> Higher-attention colour treatment</p>
+            <p><b>Primary KPI:</b> CTR to 99p deals page</p>
+            <hr style="border:0;border-top:1px solid #e6e9ee">
+            <p><b>Evidence:</b> 2 relevant existing activities; 1 audience candidate; 1 potential targeting overlap.</p>
+          </div>
+          <div class="panel">
+            <h3>Validation</h3>
+            <p>✓ Required hypothesis fields identified</p>
+            <p>✓ KPI mapped to stated outcome</p>
+            <p>⚠ Existing activity overlap needs review</p>
+            <p>✓ No execution performed</p>
+            <div class="button" style="display:inline-block;margin-top:8px">Review & approve</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <h3 style="margin-top:24px">Suggested page set</h3>
+  <div class="grid3">
+    <div class="card"><b>1. Hypothesis Copilot</b><p>Enter PRH / business objective and get an experiment proposal.</p></div>
+    <div class="card"><b>2. Recommendation detail</b><p>See audience, activity, experience, KPI, evidence and assumptions.</p></div>
+    <div class="card"><b>3. Validation & conflicts</b><p>Review overlaps, missing fields, governance and blockers.</p></div>
+    <div class="card"><b>4. Audience Advisor</b><p>Compare existing audiences and reuse/create recommendations.</p></div>
+    <div class="card"><b>5. Approval</b><p>Human review before any Target write operation.</p></div>
+    <div class="card"><b>6. Activity history</b><p>Trace prompts, recommendations, approvals and executions.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-no">06 • Architecture</div>
+  <h2>Grounded intelligence with a governed execution boundary</h2>
+  <div class="arch">
+    <div class="archbox"><div class="small">USER / BUSINESS</div><strong>PRH + objectives</strong><p>Hypothesis, goal, constraints</p></div>
+    <div class="archarrow">→</div>
+    <div class="archbox"><div class="small">AI EXPERIENCE</div><strong>Copilot UI + Our LLM</strong><p>Intent extraction, reasoning, explanation</p></div>
+    <div class="archarrow">→</div>
+    <div class="archbox"><div class="small">CONTEXT</div><strong>MCP tool layer</strong><p>Controlled retrieval of Target context</p></div>
+    <div class="archarrow">→</div>
+    <div class="archbox"><div class="small">SYSTEMS</div><strong>Adobe Target</strong><p>Audiences, activities, configuration</p></div>
+  </div>
+  <div class="flow" style="margin-top:14px">
+    <div class="step"><strong>Evidence layer</strong>A4T / Analytics / AEP / RT-CDP when available</div><div class="arrow">↔</div>
+    <div class="step"><strong>Validation layer</strong>Deterministic checks, conflict detection, governance</div><div class="arrow">↔</div>
+    <div class="step"><strong>Approval gate</strong>Human confirms proposed write</div><div class="arrow">→</div>
+    <div class="step"><strong>Execution</strong>MCP performs governed Target operation</div>
+  </div>
+  <div class="grid">
+    <div class="card accent"><h3>What the LLM should do</h3><p>Interpret intent, synthesize context, rank options, explain recommendations and identify uncertainty.</p></div>
+    <div class="card warn"><h3>What the LLM should not do alone</h3><p>Invent Target state, claim performance evidence that was not retrieved, or directly bypass deterministic validation and human approval.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-no">07 • Impact / business value</div>
+  <h2>Measure the copilot against today’s delivery bottlenecks</h2>
+  <div class="value">
+    <div class="card"><div class="kpi">↓</div><h3>Delivery time</h3><p>Reduce elapsed time from PRH to approval-ready experiment.</p></div>
+    <div class="card"><div class="kpi">↓</div><h3>Specialist effort</h3><p>Reduce manual interpretation, searching and repetitive configuration work.</p></div>
+    <div class="card"><div class="kpi">↓</div><h3>Rework / errors</h3><p>Catch conflicts and missing configuration earlier.</p></div>
+    <div class="card"><div class="kpi">↑</div><h3>Experiment velocity</h3><p>Enable more hypotheses to reach a governed test decision.</p></div>
+  </div>
+  <h3 style="margin-top:24px">Experiment + audience: suggested measurement framework</h3>
+  <table>
+    <tr><th>Dimension</th><th>Today’s bottleneck</th><th>Copilot hypothesis</th><th>Experiment / audience metric</th></tr>
+    <tr><td>Delivery</td><td>PRH-to-Target translation is manual.</td><td>Copilot produces a structured proposal quickly.</td><td>Median hours from PRH to approval-ready setup.</td></tr>
+    <tr><td>Cost</td><td>Specialist time spent on repeatable discovery and configuration.</td><td>Shift specialist time toward higher-value decisions.</td><td>Specialist minutes per approved experiment.</td></tr>
+    <tr><td>Business bottleneck</td><td>Audience / activity discovery and overlap checks slow decisions.</td><td>Surface existing assets and conflicts in one interaction.</td><td>Time to identify reusable audience + % recommendations accepted.</td></tr>
+    <tr><td>Quality</td><td>Manual checks can miss conflicts or unsupported assumptions.</td><td>Deterministic validation before execution.</td><td>Validation issues caught pre-launch; rework rate.</td></tr>
+    <tr><td>Scale</td><td>Limited by specialist capacity.</td><td>Increase number of hypotheses that can reach review.</td><td>Experiments reaching approval per month.</td></tr>
+  </table>
+  <div class="takeaway" style="margin-top:20px">
+    <h3>Audience for the experiment</h3>
+    <p>Start with a controlled internal pilot: business users who create or propose Target experiments, supported by Target specialists who can validate recommendations. Compare a baseline period/process against the copilot-assisted process, then expand based on measured delivery time, effort, quality and adoption.</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-no">Executive close</div>
+  <h2>The story in one sentence</h2>
+  <div class="quote">We are not building AI that merely knows Adobe Target; we are building a governed copilot that understands the business hypothesis, reasons over the customer's actual Target configuration and evidence, validates the recommendation, and helps the team move from PRH to experiment faster.</div>
+  <div class="grid">
+    <div class="card accent"><h3>Experiment Copilot</h3><p><b>WHAT should we test?</b> Translate the hypothesis into a Target-ready experiment.</p></div>
+    <div class="card purple"><h3>Audience Advisor</h3><p><b>WHO should we target?</b> Reuse the best existing audience or identify when a new one is justified.</p></div>
+  </div>
+</section>
+
+<div class="footer">Concept artifact • PRH example provided in the brief • Illustrative UI and architecture; exact Target configuration depends on tenant context and available tools/data.</div>
+</div>
+</body>
+</html>
