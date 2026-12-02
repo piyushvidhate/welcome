@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Custom Adobe Target AI Accelerators</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#17202a;line-height:1.55}
+main{max-width:1200px;margin:auto;padding:28px}
+section,.hero{background:#fff;border:1px solid #d9dee5;border-radius:10px;padding:22px;margin:18px 0}
+h1{font-size:32px;margin:0 0 8px}h2{margin-top:35px;border-bottom:2px solid #ddd;padding-bottom:8px}
+h3{margin-top:24px}.badge{display:inline-block;background:#eaf2fb;padding:5px 10px;border-radius:15px;font-size:12px;font-weight:bold;margin:3px}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #d9dee5;padding:10px;text-align:left;vertical-align:top}th{background:#eef2f6}
+pre{background:#101828;color:#fff;padding:16px;border-radius:8px;overflow:auto}.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.step{border:1px solid #adb7c3;border-radius:8px;padding:12px;min-width:135px;text-align:center}.arrow{font-size:22px}
+.note{background:#fff8e6;border-left:4px solid #d99b00;padding:12px}.good{background:#edf8f0;border-left:4px solid #2f855a;padding:12px}
+.warn{background:#fff1f0;border-left:4px solid #c0392b;padding:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.card{border:1px solid #d9dee5;border-radius:8px;padding:16px}
+.small{font-size:13px;color:#667085}
+</style>
+</head>
+<body><main>
+
+<div class="hero">
+<h1>Custom Adobe Target AI Accelerators</h1>
+<p><strong>Detailed implementation blueprint for a proprietary Claude + MCP + Adobe Target solution</strong></p>
+<p>The objective is to build our own accelerator layer—not simply expose Adobe Target APIs through a generic AI chatbot. Claude provides reasoning, MCP provides governed tool access, Adobe Target remains the execution platform, and our custom layer provides Target intelligence, recommendations, validation, governance and orchestration.</p>
+<span class="badge">Custom Accelerator</span><span class="badge">Claude</span><span class="badge">MCP</span><span class="badge">Adobe Target</span><span class="badge">Human Approval</span>
+</div>
+
+<h2>1. Top 2 Custom Accelerators</h2>
+<table>
+<tr><th>Rank</th><th>Accelerator</th><th>Core proposition</th><th>Business value</th></tr>
+<tr><td>1</td><td><strong>Target Experiment Copilot</strong></td><td>Business objective → experiment strategy → validated Target configuration → approval → execution.</td><td>Higher experimentation velocity, lower configuration effort and fewer errors.</td></tr>
+<tr><td>2</td><td><strong>Target Audience Advisor</strong></td><td>Business objective → audience analysis → scoring → recommended/reusable audience → approval → Target.</td><td>Better targeting precision, audience reuse and personalization relevance.</td></tr>
+</table>
+<div class="good"><strong>Combined vision:</strong> Business objective → audience intelligence → experiment intelligence → validation → human approval → Target execution → performance learning.</div>
+
+<h2>2. Why These Are Custom Accelerators</h2>
+<table>
+<tr><th>Generic AI agent</th><th>Our custom accelerator</th></tr>
+<tr><td>Explains Target concepts.</td><td>Understands the customer's live Target configuration and rules.</td></tr>
+<tr><td>Generates plausible JSON.</td><td>Generates structured Target configuration and validates it before execution.</td></tr>
+<tr><td>May invent object IDs.</td><td>Retrieves real audiences, activities, offers and properties through MCP.</td></tr>
+<tr><td>Provides generic recommendations.</td><td>Uses tenant-specific configuration, historical patterns and business rules.</td></tr>
+<tr><td>Little conflict awareness.</td><td>Checks duplicate/overlapping activities and audience redundancy.</td></tr>
+<tr><td>No inherent deployment governance.</td><td>Separates read, recommend and write tools and requires explicit approval.</td></tr>
+<tr><td>Weak auditability.</td><td>Logs intent, recommendation, approval, tool calls and API outcome.</td></tr>
+</table>
+
+<h2>3. Overall Architecture</h2>
+<section>
+<pre>
+USER / MARKETER
+      |
+      v
+CLAUDE
+Intent extraction + reasoning + planning
+      |
+      v
+CUSTOM TARGET ACCELERATOR
++--------------------------------------------+
+| Business Intent Engine                     |
+| Target Intelligence Layer                  |
+| Recommendation Engine                     |
+| Validation & Governance Engine             |
+| Conflict Detection                         |
+| Approval / Execution Controller             |
+| Audit & Observability                      |
++----------------------+---------------------+
+                       |
+                       v
+                  TARGET MCP
+              Governed Tool Gateway
+                 /                          /                           v              v
+        ADOBE TARGET       DATA SOURCES
+        Activities          A4T / Analytics
+        Audiences           AEP / RT-CDP
+        Offers              Business Rules
+        Properties          Historical Data
+                \            /
+                 \          /
+                  v        v
+              HUMAN APPROVAL
+                    |
+                    v
+             TARGET EXECUTION
+</pre>
+</section>
+
+<h2>4. Accelerator #1 — Target Experiment Copilot</h2>
+<section>
+<h3>Business problem</h3>
+<p>Marketers often know the business outcome they want but must translate it into Target-specific activity types, audiences, experiences, traffic allocation, metrics, properties and other configuration details. This creates dependency on Target specialists and increases setup/rework time.</p>
+<h3>Business statement</h3>
+<p><strong>Enable marketers to describe a business objective in natural language and receive an explainable, validated, Target-ready experimentation strategy without requiring deep Target configuration expertise.</strong></p>
+<h3>Expected impact / KPIs</h3>
+<ul>
+<li>Reduce activity planning and configuration time.</li>
+<li>Reduce configuration rework and QA defects.</li>
+<li>Increase first-pass QA success.</li>
+<li>Increase number of experiments launched per month.</li>
+<li>Reduce dependency on specialist intervention for routine setup.</li>
+</ul>
+<p><strong>Recommended pilot KPIs:</strong> median time-to-create, configuration corrections per activity, first-pass QA rate, activity launch cycle time and experiments/month.</p>
+</section>
+
+<h3>4.1 Example workflow</h3>
+<div class="flow">
+<div class="step">Business objective<br><small>“Increase newsletter signups for returning mobile users.”</small></div><div class="arrow">→</div>
+<div class="step">Claude<br>Intent + missing fields</div><div class="arrow">→</div>
+<div class="step">Target Intelligence<br>Existing assets/patterns</div><div class="arrow">→</div>
+<div class="step">Recommendation<br>Activity + audience + KPI</div><div class="arrow">→</div>
+<div class="step">Validation<br>Rules + conflicts</div><div class="arrow">→</div>
+<div class="step">Human approval</div><div class="arrow">→</div>
+<div class="step">Target API<br>Execute</div>
+</div>
+
+<h3>4.2 Detailed processing logic</h3>
+<ol>
+<li>Parse the business objective.</li>
+<li>Extract goal, scope, audience intent, KPI and constraints.</li>
+<li>Ask only for material missing information; do not invent business-critical values.</li>
+<li>Retrieve current Target activities, audiences, offers and properties.</li>
+<li>Find similar existing activity patterns.</li>
+<li>Recommend the activity type.</li>
+<li>Recommend an existing audience or call the Audience Advisor.</li>
+<li>Recommend a metric using approved business rules.</li>
+<li>Recommend traffic allocation and experience structure.</li>
+<li>Generate a structured configuration.</li>
+<li>Run deterministic schema and governance validation.</li>
+<li>Check competing/duplicate activities.</li>
+<li>Show the user the exact proposed change and rationale.</li>
+<li>Require explicit approval.</li>
+<li>Invoke a gated Target write tool only if the user and service have the required permission.</li>
+<li>Return Target IDs, status and audit information.</li>
+</ol>
+
+<h3>4.3 MCP tool design</h3>
+<pre>
+target.list_activities()
+target.get_activity(activity_id)
+target.list_audiences()
+target.get_audience(audience_id)
+target.list_offers()
+target.get_offer(offer_id)
+target.list_properties()
+
+target.validate_activity(config)
+target.preview_activity(config)
+target.create_activity(config)       # gated write
+target.update_activity(id, patch)    # gated write
+
+intelligence.find_similar_activities(criteria)
+intelligence.detect_activity_conflicts(config)
+intelligence.recommend_metric(objective)
+intelligence.recommend_traffic_split(activity_type)
+
+governance.validate_naming(config)
+governance.validate_business_rules(config)
+
+audit.record(action, user, request, recommendation, result)
+</pre>
+
+<h3>4.4 Example output</h3>
+<section>
+<p><strong>Objective:</strong> Increase newsletter subscriptions.</p>
+<p><strong>Activity:</strong> A/B Test.</p>
+<p><strong>Audience:</strong> Returning Mobile Visitors.</p>
+<p><strong>Experiences:</strong> Control + optimized newsletter CTA.</p>
+<p><strong>Primary metric:</strong> Newsletter subscription completion.</p>
+<p><strong>Traffic:</strong> Proposed 50/50.</p>
+<p><strong>Conflict:</strong> Similar live activity detected on the same page.</p>
+<p><strong>Action:</strong> Review conflict before activation.</p>
+</section>
+
+<h2>5. Accelerator #2 — Target Audience Advisor</h2>
+<section>
+<h3>Business problem</h3>
+<p>Audience design can become repetitive and dependent on specialist knowledge. Teams may create overlapping audiences, fail to reuse validated segments or choose broad targeting without understanding which signals are most relevant to the business objective.</p>
+<h3>Business statement</h3>
+<p><strong>Enable marketers to describe who they want to influence and let the accelerator analyze existing audiences, usage, performance evidence and available customer signals to recommend the best reusable audience strategy.</strong></p>
+<h3>Expected impact / KPIs</h3>
+<ul>
+<li>Reduce time required to design audiences.</li>
+<li>Increase reuse of validated audiences.</li>
+<li>Reduce audience redundancy.</li>
+<li>Improve targeting precision.</li>
+<li>Increase relevance of personalization and experiments.</li>
+</ul>
+</section>
+
+<h3>5.1 Audience workflow</h3>
+<div class="flow">
+<div class="step">Business goal</div><div class="arrow">→</div>
+<div class="step">Target audience inventory</div><div class="arrow">→</div>
+<div class="step">Signal analysis</div><div class="arrow">→</div>
+<div class="step">A4T/Analytics performance</div><div class="arrow">→</div>
+<div class="step">AEP/RT-CDP signals</div><div class="arrow">→</div>
+<div class="step">Candidate scoring</div><div class="arrow">→</div>
+<div class="step">Recommendation + rationale</div><div class="arrow">→</div>
+<div class="step">Approval</div>
+</div>
+
+<h3>5.2 Proposed audience scoring model</h3>
+<table>
+<tr><th>Factor</th><th>Purpose</th><th>Initial example weight</th></tr>
+<tr><td>Business relevance</td><td>Match to stated objective.</td><td>30%</td></tr>
+<tr><td>Historical performance</td><td>Performance of activities using the audience.</td><td>25%</td></tr>
+<tr><td>Precision</td><td>Specificity versus broad targeting.</td><td>15%</td></tr>
+<tr><td>Reuse potential</td><td>Prefer validated existing audiences.</td><td>10%</td></tr>
+<tr><td>Overlap/redundancy</td><td>Penalty for unnecessary overlap.</td><td>10%</td></tr>
+<tr><td>Data availability</td><td>Reliability of required signals.</td><td>10%</td></tr>
+</table>
+<p class="small">Weights should be configurable and validated during the pilot rather than treated as fixed business truth.</p>
+
+<h3>5.3 MCP tool design</h3>
+<pre>
+target.list_audiences()
+target.get_audience(id)
+target.list_activities()
+target.get_activity(id)
+
+audience.find_similar(criteria)
+audience.analyze_overlap(audience_a, audience_b)
+audience.score_candidate(candidate, objective)
+audience.recommend_rule(objective, constraints)
+audience.check_data_dependencies(rule)
+
+analytics.get_audience_performance(criteria)   # optional
+aep.get_segment_size(segment_id)               # optional
+aep.get_segment_overlap(a,b)                   # optional
+
+target.create_audience(config)                 # gated write
+audit.record(action, user, result)
+</pre>
+
+<h2>6. Cross-Product Dependencies</h2>
+<table>
+<tr><th>Capability</th><th>Target</th><th>A4T / Analytics</th><th>AEP / RT-CDP</th></tr>
+<tr><td>Activity configuration</td><td><strong>Required</strong></td><td>Optional</td><td>Optional</td></tr>
+<tr><td>Existing audience discovery</td><td><strong>Required</strong></td><td>Not required</td><td>Optional</td></tr>
+<tr><td>Historical activity performance</td><td>Limited</td><td><strong>Recommended</strong></td><td>Optional</td></tr>
+<tr><td>Rich customer/profile signals</td><td>Limited</td><td>Useful</td><td><strong>Recommended</strong></td></tr>
+<tr><td>Advanced audience size/overlap</td><td>Limited</td><td>Optional</td><td><strong>Recommended</strong></td></tr>
+<tr><td>Business/governance rules</td><td>Custom accelerator</td><td>Optional</td><td>Optional</td></tr>
+</table>
+<div class="note"><strong>MVP recommendation:</strong> Start Target-only. Add A4T/Analytics for performance intelligence and AEP/RT-CDP for advanced audience intelligence after the core workflow is proven.</div>
+
+<h2>7. Technology Stack</h2>
+<table>
+<tr><th>Layer</th><th>Technology</th><th>Role</th></tr>
+<tr><td>Reasoning</td><td>Claude</td><td>Intent understanding, planning, reasoning and explanation.</td></tr>
+<tr><td>Tool protocol</td><td>MCP</td><td>Controlled access to Target and data tools.</td></tr>
+<tr><td>Backend</td><td>Node.js/TypeScript or Python</td><td>Orchestration, validation, scoring and business rules.</td></tr>
+<tr><td>Target</td><td>Adobe Target APIs / approved MCP tools</td><td>Configuration discovery and controlled execution.</td></tr>
+<tr><td>Measurement</td><td>A4T / Adobe Analytics APIs</td><td>Performance intelligence.</td></tr>
+<tr><td>Customer data</td><td>AEP / RT-CDP APIs</td><td>Segment/profile intelligence.</td></tr>
+<tr><td>Rules</td><td>JSON/YAML policy store</td><td>Tenant-specific governance.</td></tr>
+<tr><td>Audit</td><td>Database/logging platform</td><td>Trace recommendations and executions.</td></tr>
+<tr><td>UI</td><td>Web/chat application</td><td>Conversation, preview and approval.</td></tr>
+</table>
+
+<h2>8. Governance and Security</h2>
+<ul>
+<li>Separate read-only, recommendation and write-capable tools.</li>
+<li>Require explicit human approval before production changes.</li>
+<li>Validate every configuration before execution.</li>
+<li>Do not let Claude issue unrestricted HTTP requests.</li>
+<li>Use structured MCP schemas and allowlisted operations.</li>
+<li>Apply least-privilege Adobe permissions.</li>
+<li>Log user, request, recommendation, approval and execution outcome.</li>
+<li>Never fabricate performance data when A4T/Analytics is unavailable.</li>
+<li>Return clear handling for authentication, authorization and validation failures.</li>
+<li>Keep an audit trail for every write operation.</li>
+</ul>
+
+<h2>9. MVP Roadmap</h2>
+<table>
+<tr><th>Phase</th><th>Scope</th><th>Demonstrable value</th></tr>
+<tr><td>1. Read</td><td>Claude + MCP + Target read tools.</td><td>Conversational Target intelligence.</td></tr>
+<tr><td>2. Intelligence</td><td>Recommendation, scoring, validation and conflict detection.</td><td>AI-generated Target strategy rather than generic answers.</td></tr>
+<tr><td>3. Approval</td><td>Human approval + audit.</td><td>Governed production workflow.</td></tr>
+<tr><td>4. Execute</td><td>Controlled Target write operations.</td><td>Activity/audience creation after approval.</td></tr>
+<tr><td>5. Measure</td><td>A4T/Analytics integration.</td><td>Recommendations informed by actual outcomes.</td></tr>
+<tr><td>6. Optimize</td><td>AEP/RT-CDP + learning loop.</td><td>Continuous audience and experimentation intelligence.</td></tr>
+</table>
+
+<h2>10. Sample Test Cases</h2>
+<table>
+<tr><th>ID</th><th>Scenario</th><th>Input</th><th>Expected result</th></tr>
+<tr><td>TC-01</td><td>Basic experiment</td><td>Create an A/B test for homepage newsletter CTA.</td><td>Identifies activity type and asks for missing audience/metric details.</td></tr>
+<tr><td>TC-02</td><td>Audience reuse</td><td>Target returning mobile visitors.</td><td>Finds matching existing audience before proposing a new one.</td></tr>
+<tr><td>TC-03</td><td>Ambiguous KPI</td><td>“Improve engagement.”</td><td>Asks which measurable business outcome defines success.</td></tr>
+<tr><td>TC-04</td><td>Activity conflict</td><td>Create activity on a page already covered by a live test.</td><td>Flags potential conflict and blocks execution until resolved.</td></tr>
+<tr><td>TC-05</td><td>Unsupported field</td><td>User requests an unsupported Target property.</td><td>Validation rejects it and explains the limitation.</td></tr>
+<tr><td>TC-06</td><td>403 permission</td><td>User approves activity but Target rejects write.</td><td>No uncontrolled retry; reports authorization issue and retains proposed config.</td></tr>
+<tr><td>TC-07</td><td>Audience overlap</td><td>Two candidate audiences substantially overlap.</td><td>Flags redundancy and ranks the better candidate.</td></tr>
+<tr><td>TC-08</td><td>No performance data</td><td>“Give me the highest ROI audience.”</td><td>Does not fabricate ROI; clearly states required reporting dependency.</td></tr>
+<tr><td>TC-09</td><td>Human approval</td><td>“Create the recommended audience.”</td><td>Shows final rule, dependencies and proposed impact before requiring approval.</td></tr>
+<tr><td>TC-10</td><td>Audit</td><td>Complete activity creation.</td><td>Audit records request, recommendation, approval, tools and Target response.</td></tr>
+<tr><td>TC-11</td><td>Similar activity</td><td>Create another mobile experiment.</td><td>Finds comparable existing activities and reuses proven configuration patterns.</td></tr>
+<tr><td>TC-12</td><td>Metric recommendation</td><td>Objective is newsletter signup.</td><td>Recommends approved subscription conversion metric with rationale.</td></tr>
+</table>
+
+<h2>11. End-to-End Example</h2>
+<section>
+<p><strong>User:</strong> “I want to increase Dark Romance book purchases from returning mobile visitors. Recommend the best audience and create an A/B test on the book page.”</p>
+<ol>
+<li>Claude extracts the business objective and constraints.</li>
+<li>Audience Advisor searches current Target audiences.</li>
+<li>Existing category, mobile and returning audiences are compared.</li>
+<li>Overlap and performance are evaluated when the required data is available.</li>
+<li>The best candidate audience is recommended with rationale.</li>
+<li>Experiment Copilot proposes A/B testing and experience structure.</li>
+<li>Existing book-page activities are checked for conflicts.</li>
+<li>The success metric is mapped to purchase conversion.</li>
+<li>The complete Target configuration is validated.</li>
+<li>The user receives an explainable preview.</li>
+<li>Explicit approval is requested.</li>
+<li>MCP invokes the permitted Target write operation.</li>
+<li>The activity ID, status and audit record are returned.</li>
+</ol>
+</section>
+
+<h2>12. Management Demonstration Plan</h2>
+<div class="grid">
+<div class="card"><h3>Demo 1 — Create My Experiment</h3><p>Show a business objective becoming an experiment strategy and Target-ready configuration.</p></div>
+<div class="card"><h3>Demo 2 — Who Should I Target?</h3><p>Show audience discovery, overlap, scoring and recommendation.</p></div>
+<div class="card"><h3>Demo 3 — Is This Safe?</h3><p>Show governance validation, duplicate detection and approval.</p></div>
+<div class="card"><h3>Demo 4 — Execute</h3><p>Show human approval followed by a controlled Target API operation.</p></div>
+</div>
+
+<h2>13. Success Metrics</h2>
+<table>
+<tr><th>Metric</th><th>How to measure</th><th>Pilot objective</th></tr>
+<tr><td>Activity creation time</td><td>Compare current process with accelerator-assisted process.</td><td>Target 50–70% reduction.</td></tr>
+<tr><td>Configuration rework</td><td>Count QA corrections per activity.</td><td>Target 40–60% reduction.</td></tr>
+<tr><td>First-pass QA</td><td>Percentage passing QA without configuration correction.</td><td>Increase versus baseline.</td></tr>
+<tr><td>Audience reuse</td><td>Percentage of recommendations using existing validated audiences.</td><td>Increase versus baseline.</td></tr>
+<tr><td>Recommendation acceptance</td><td>Accepted recommendations / recommendations presented.</td><td>Track from pilot.</td></tr>
+<tr><td>Experiment velocity</td><td>Experiments launched per month.</td><td>Increase versus baseline.</td></tr>
+</table>
+<div class="warn"><strong>Important:</strong> The percentages above are pilot hypotheses, not guaranteed business outcomes. Establish the customer's baseline before presenting them as committed benefits.</div>
+
+<h2>14. Final Positioning</h2>
+<section>
+<p><strong>Do not position this as:</strong> “An AI chatbot for Adobe Target.”</p>
+<p><strong>Position it as:</strong></p>
+<h3>“A Custom Target Intelligence and Orchestration Layer.”</h3>
+<p>Our accelerator adds:</p>
+<ul>
+<li>Business-objective understanding.</li>
+<li>Target-specific configuration intelligence.</li>
+<li>Audience recommendation and scoring.</li>
+<li>Experiment strategy recommendation.</li>
+<li>Conflict detection.</li>
+<li>Deterministic validation.</li>
+<li>Governance and human approval.</li>
+<li>Controlled Target execution.</li>
+<li>Optional A4T/Analytics performance intelligence.</li>
+<li>Optional AEP/RT-CDP customer intelligence.</li>
+<li>Auditability and continuous learning.</li>
+</ul>
+<div class="good"><strong>Long-term vision:</strong> Business Objective → Audience Intelligence → Experiment Intelligence → Governance → Target Execution → Performance Learning → Next Best Experiment.</div>
+</section>
+
+<p class="small">Implementation note: Target API permissions, MCP tool availability, reporting access and cross-product integrations must be validated against the customer's Adobe environment before production rollout.</p>
+
+</main></body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adobe Target AI Accelerators — Business Case & Common Architecture</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#667085;--line:#e3e7ef;--accent:#5b5bd6;--dark:#111827}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.55}
+.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}aside{position:sticky;top:0;height:100vh;background:var(--dark);color:#fff;padding:26px 18px}.brand{font-weight:800;font-size:18px}.sub{font-size:12px;color:#aeb8c8;margin:6px 0 24px}nav a{display:block;color:#cbd5e1;text-decoration:none;padding:8px 10px;border-radius:8px;font-size:13px}nav a:hover{background:#263044;color:white}
+main{max-width:1300px;width:100%;margin:auto;padding:38px 42px 70px}.hero{background:linear-gradient(135deg,#151a38,#5146bd);color:#fff;border-radius:22px;padding:38px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:800;opacity:.8}.hero h1{font-size:39px;line-height:1.1;margin:10px 0}.hero p{max-width:950px;color:#e9eaff}
+section{margin:34px 0;scroll-margin-top:20px}h2{font-size:26px;margin-bottom:15px}h3{font-size:18px}.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:21px;box-shadow:0 8px 24px rgba(16,24,40,.06)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.metric{font-size:28px;font-weight:850}.label{font-size:12px;color:var(--muted)}
+.callout{border-left:4px solid var(--accent);background:#f6f4ff;padding:15px 17px;border-radius:9px;margin:16px 0}.warn{border-left-color:#b54708;background:#fff7ed}
+table{width:100%;border-collapse:collapse;background:#fff}.table-wrap{overflow:auto}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top;font-size:12px}th{background:#f8fafc}
+.tag{display:inline-block;border-radius:99px;background:#eef2ff;color:#4338ca;padding:4px 9px;font-size:11px;font-weight:750}
+.arch{background:#0f172a;color:#e5e7eb;border-radius:17px;padding:20px;overflow:auto}.layer{border:1px solid #334155;background:#131d30;border-radius:11px;padding:14px;margin:10px 0}.layer-title{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#a5b4fc;font-weight:800;margin-bottom:8px}.archgrid{display:grid;grid-template-columns:1fr 35px 1fr 35px 1fr;gap:8px;align-items:center;min-width:850px}.box{border:1px solid #475569;background:#182338;border-radius:10px;padding:12px}.box b{display:block;color:#fff;font-size:12px}.box span{font-size:10px;color:#b8c3d6}.arrow{text-align:center;color:#a5b4fc;font-size:20px}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.step{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px}.step b{display:block;font-size:12px}.step span{font-size:10px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kpis div{border:1px solid var(--line);border-radius:10px;padding:13px;background:#fff}.kpis b{display:block;font-size:12px}.kpis span{font-size:10px;color:var(--muted)}
+.footer{border-top:1px solid var(--line);margin-top:45px;padding-top:18px;color:var(--muted);font-size:12px}
+@media(max-width:1000px){.shell{grid-template-columns:1fr}aside{position:relative;height:auto}.grid4{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){main{padding:20px 14px}.grid4,.grid2,.flow,.kpis{grid-template-columns:1fr}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside><div class="brand">Adobe Target AI Accelerators</div><div class="sub">Business case • value • architecture</div>
+<nav>
+<a href="#executive">Executive case</a><a href="#problem">Business problem</a><a href="#acc1">Accelerator 1</a><a href="#acc2">Accelerator 2</a>
+<a href="#architecture">Common architecture</a><a href="#workflow">Common workflow</a><a href="#impact">Business impact</a><a href="#custom">Why custom</a><a href="#kpis">KPIs</a><a href="#roadmap">Roadmap</a>
+</nav></aside>
+<main>
+
+<section id="executive">
+<div class="hero"><div class="eyebrow">Business-led accelerator strategy</div>
+<h1>From Adobe Target Operations to AI-Powered Optimization</h1>
+<p><strong>Business case:</strong> Adobe Target provides experimentation and personalization capability, but organizations can still be constrained by the speed, specialist effort and analytical effort required to operationalize that capability. These accelerators target those bottlenecks: one improves <strong>experimentation velocity</strong>; the other improves <strong>audience intelligence</strong>.</p></div>
+<div class="grid4">
+<div class="card"><div class="metric">60–80%</div><div class="label">Illustrative activity setup-time reduction</div></div>
+<div class="card"><div class="metric">30–50%</div><div class="label">Potential reduction in configuration errors/rework</div></div>
+<div class="card"><div class="metric">~50–60%</div><div class="label">Illustrative audience research-effort reduction</div></div>
+<div class="card"><div class="metric">2–3×</div><div class="label">Potential increase in experiments per quarter</div></div>
+</div>
+<div class="callout warn"><strong>Important:</strong> these are estimates/illustrative scenarios from the supplied research, not guaranteed outcomes. A pilot should establish the actual baseline and validate commercial impact.</div>
+</section>
+
+<section id="problem"><h2>1. What business problem are we actually solving?</h2>
+<div class="panel"><p>The strongest argument is not “we can connect Claude to Adobe Target using MCP.” The business argument is that an organization can have Target capability but still face friction between a marketing idea, the right audience decision, and a measurable live experiment.</p>
+<table><tr><th>Business bottleneck</th><th>Current consequence</th><th>Value opportunity</th></tr>
+<tr><td>Execution complexity</td><td>Multiple configuration steps and specialist dependency.</td><td>Reduce idea-to-live time.</td></tr>
+<tr><td>Platform knowledge dependency</td><td>Business intent must be translated into Target configuration.</td><td>Reduce handoffs and training dependency.</td></tr>
+<tr><td>Configuration risk</td><td>Wrong audience, split, experience, schedule or metric can cause rework.</td><td>Increase configuration quality.</td></tr>
+<tr><td>Audience decision complexity</td><td>Analysts manually compare many segments and performance views.</td><td>Accelerate evidence-based targeting.</td></tr>
+<tr><td>Underused cross-product data</td><td>Target, A4T and RTCDP/AAM data can remain in separate workflows.</td><td>Turn data into actionable optimization decisions.</td></tr>
+</table></div>
+<div class="callout"><strong>Business objective:</strong> increase the speed, scale and effectiveness of experimentation and personalization without proportionally increasing optimization-team capacity.</div>
+</section>
+
+<section id="acc1"><h2>2. Accelerator 1 — Experimentation Velocity Accelerator</h2>
+<div class="grid2">
+<div class="panel"><span class="tag">Conversational Target Co-Pilot</span><h3>Problem solved</h3>
+<p>Marketers may know what they want to test, but translating the requirement into a correctly configured Target activity can require multiple screens, Target expertise, QA and approvals.</p><p><strong>Business problem:</strong> optimization capacity is consumed by platform operations instead of hypothesis development and strategy.</p></div>
+<div class="panel"><span class="tag">Business outcome</span><h3>What changes</h3>
+<p>A marketer expresses the experiment in business language. The accelerator gathers missing information, validates Target context, invokes supported operations through MCP and asks for confirmation before state-changing actions.</p><p><strong>Outcome:</strong> faster experimentation and lower operational dependency.</p></div>
+</div>
+<table><tr><th>Impact</th><th>Mechanism</th><th>Business KPI</th></tr>
+<tr><td>Experiment velocity</td><td>Less time configuring each activity.</td><td>Idea-to-live time; activities/month</td></tr>
+<tr><td>Operational efficiency</td><td>Automates repetitive configuration and information gathering.</td><td>Minutes/activity; hours saved</td></tr>
+<tr><td>Quality</td><td>Validation + controlled Target tool outputs.</td><td>Rework/error rate</td></tr>
+<tr><td>Capacity</td><td>Same team can potentially support more experiments.</td><td>Experiments/analyst/quarter</td></tr>
+</table>
+</section>
+
+<section id="acc2"><h2>3. Accelerator 2 — Audience Intelligence Accelerator</h2>
+<div class="grid2">
+<div class="panel"><span class="tag">AI-Powered Target Audience Optimizer</span><h3>Problem solved</h3>
+<p>Organizations may have many audiences across Target, RTCDP/AAM and Analytics, but choosing the best audience for a business objective can remain a manual analytical exercise.</p><p><strong>Business problem:</strong> audience data exists, but it is not always converted into fast, evidence-based targeting decisions.</p></div>
+<div class="panel"><span class="tag">Business outcome</span><h3>What changes</h3>
+<p>The accelerator compares audience metadata and performance information, surfaces high-value segments, identifies overlaps/gaps and recommends candidates for validation or application.</p><p><strong>Outcome:</strong> better audience decisions with less manual research.</p></div>
+</div>
+<table><tr><th>Impact</th><th>Mechanism</th><th>Business KPI</th></tr>
+<tr><td>Audience discovery</td><td>Ranks candidates instead of manual inspection.</td><td>Audience discovery time</td></tr>
+<tr><td>Targeting quality</td><td>Uses performance evidence to prioritize audiences.</td><td>Conversion/lift vs baseline</td></tr>
+<tr><td>Opportunity discovery</td><td>Finds combinations/high-value groups analysts may overlook.</td><td>New audiences discovered/adopted</td></tr>
+<tr><td>Analyst efficiency</td><td>Automates first-pass research.</td><td>Analyst hours saved</td></tr>
+</table>
+<div class="callout warn"><strong>Measurement principle:</strong> recommendations are hypotheses until validated through controlled Target experiments. The accelerator should not promise a fixed conversion uplift.</div>
+</section>
+
+<section id="architecture"><h2>4. Common architecture for both accelerators</h2>
+<p>Both accelerators should share one reusable <strong>AI orchestration, Adobe integration and governance foundation</strong>. Only the business skill layer changes.</p>
+<div class="arch">
+<div class="layer"><div class="layer-title">Experience layer</div><div class="archgrid">
+<div class="box"><b>Marketer / Analyst</b><span>Business goal, question or experiment request</span></div><div class="arrow">→</div>
+<div class="box"><b>Common AI Workspace</b><span>Chat UI / enterprise web application</span></div><div class="arrow">→</div>
+<div class="box"><b>Claude / LLM</b><span>Intent, reasoning and conversation state</span></div></div></div>
+<div class="layer"><div class="layer-title">Agent orchestration layer</div><div class="archgrid">
+<div class="box"><b>Domain Context</b><span>Target terminology, business rules, templates</span></div><div class="arrow">→</div>
+<div class="box"><b>MCP Client / Orchestrator</b><span>Tool discovery, sequencing and grounding</span></div><div class="arrow">→</div>
+<div class="box"><b>Guardrails</b><span>Validation, permissions and confirmation gates</span></div></div></div>
+<div class="layer"><div class="layer-title">Adobe integration layer</div><div class="archgrid">
+<div class="box"><b>Adobe Target MCP</b><span>Target-specific supported tools</span></div><div class="arrow">→</div>
+<div class="box"><b>Adobe APIs / Connectors</b><span>Target, Analytics/A4T, RTCDP/AAM as needed</span></div><div class="arrow">→</div>
+<div class="box"><b>Adobe IMS / OAuth</b><span>Identity, scopes and product permissions</span></div></div></div>
+<div class="layer"><div class="layer-title">Enterprise data & measurement</div><div class="archgrid">
+<div class="box"><b>Adobe Target</b><span>Activities, offers, audiences and configuration</span></div><div class="arrow">+</div>
+<div class="box"><b>A4T / Analytics</b><span>Experiment performance and business outcomes</span></div><div class="arrow">+</div>
+<div class="box"><b>RTCDP / AAM</b><span>Profiles, segments and audience intelligence</span></div></div></div>
+<div class="layer"><div class="layer-title">Common governance</div><div class="archgrid">
+<div class="box"><b>Security</b><span>OAuth, least privilege and TLS</span></div><div class="arrow">+</div>
+<div class="box"><b>Audit & Monitoring</b><span>Actions, errors, usage and operational metrics</span></div><div class="arrow">+</div>
+<div class="box"><b>Human Approval</b><span>Required for critical state changes</span></div></div></div>
+</div>
+<div class="callout"><strong>Recommended architecture strategy:</strong> do not build two independent AI applications. Build a common accelerator platform and expose two business capabilities on top of it.</div>
+</section>
+
+<section id="workflow"><h2>5. Common end-to-end workflow</h2>
+<div class="flow">
+<div class="step"><b>1. Business intent</b><span>Create a test or find the best audience.</span></div>
+<div class="step"><b>2. Understand</b><span>LLM identifies intent and missing information.</span></div>
+<div class="step"><b>3. Retrieve context</b><span>MCP/API tools retrieve real Adobe state.</span></div>
+<div class="step"><b>4. Reason</b><span>Agent evaluates options using controlled data.</span></div>
+<div class="step"><b>5. Validate</b><span>Business, security and product constraints.</span></div>
+<div class="step"><b>6. Act / recommend</b><span>Answer or approved Adobe action.</span></div>
+</div>
+<table><tr><th>Layer</th><th>Co-Pilot path</th><th>Audience Optimizer path</th></tr>
+<tr><td>User intent</td><td>Create/update a Target activity.</td><td>Find the best audience for a campaign objective.</td></tr>
+<tr><td>Primary data</td><td>Target configuration; optional A4T.</td><td>Target + RTCDP/AAM + Analytics/A4T as required.</td></tr>
+<tr><td>Output</td><td>Validated activity configuration.</td><td>Ranked audience recommendations with rationale.</td></tr>
+<tr><td>Action</td><td>Create/update/activate after approval.</td><td>Recommend; optionally apply where supported and approved.</td></tr>
+</table>
+</section>
+
+<section id="impact"><h2>6. Combined business impact</h2>
+<div class="panel"><h3>These are two parts of one optimization loop</h3>
+<div class="flow">
+<div class="step"><b>Discover</b><span>Find better audience opportunities.</span></div>
+<div class="step"><b>Decide</b><span>Select evidence-based targeting.</span></div>
+<div class="step"><b>Execute</b><span>Launch the experiment faster.</span></div>
+<div class="step"><b>Measure</b><span>Use A4T/business outcomes.</span></div>
+<div class="step"><b>Learn</b><span>Feed results into future decisions.</span></div>
+<div class="step"><b>Scale</b><span>Increase optimization capacity.</span></div>
+</div>
+<p><strong>Executive outcome:</strong> increase experimentation velocity and targeting quality while reducing the operational effort required to run Adobe Target at scale.</p></div>
+</section>
+
+<section id="custom"><h2>7. Why build a custom accelerator?</h2>
+<table><tr><th>General AI</th><th>Custom accelerator</th><th>Business benefit</th></tr>
+<tr><td>General Target knowledge.</td><td>Adobe-specific tools, context and workflows.</td><td>Less business-to-platform translation.</td></tr>
+<tr><td>May provide instructions.</td><td>Retrieves current enterprise state through approved tools.</td><td>Grounded answers rather than generic guidance.</td></tr>
+<tr><td>Generic reasoning.</td><td>Target-specific prompts, templates and validations.</td><td>Consistent execution.</td></tr>
+<tr><td>No enterprise approval workflow.</td><td>IMS scopes, permissions, confirmations and audit.</td><td>Safer enterprise adoption.</td></tr>
+<tr><td>Recommendations often stop at text.</td><td>Can orchestrate supported Adobe actions after approval.</td><td>Closes insight-to-action gap.</td></tr>
+</table>
+<div class="callout"><strong>The reason to build custom:</strong> not because a general LLM cannot answer Target questions, but because the business needs a controlled, enterprise-aware execution layer between business intent, Adobe data and Adobe Target actions.</div>
+</section>
+
+<section id="kpis"><h2>8. Executive success metrics</h2>
+<div class="kpis">
+<div><b>Idea → live experiment time</b><span>Primary velocity metric.</span></div>
+<div><b>Activities launched per month</b><span>Measures additional experimentation capacity.</span></div>
+<div><b>Configuration rework rate</b><span>Measures quality and operational risk.</span></div>
+<div><b>Audience discovery time</b><span>Primary Audience Optimizer efficiency metric.</span></div>
+<div><b>Recommended audience adoption</b><span>Measures recommendation usefulness.</span></div>
+<div><b>Conversion / revenue / AOV lift</b><span>Measures validated business impact.</span></div>
+<div><b>Analyst hours saved</b><span>Measures operating leverage.</span></div>
+<div><b>Incremental value per optimization team</b><span>Ultimate executive ROI indicator.</span></div>
+</div></section>
+
+<section id="roadmap"><h2>9. Recommended business-first roadmap</h2>
+<table><tr><th>Phase</th><th>Business objective</th><th>Scope</th><th>Success gate</th></tr>
+<tr><td>1. Baseline</td><td>Quantify current friction.</td><td>Measure activity setup time, rework and audience research effort.</td><td>Baseline KPI dashboard.</td></tr>
+<tr><td>2. Co-Pilot MVP</td><td>Prove experimentation velocity.</td><td>Read + validate + create selected Target activities + confirmation.</td><td>Measured setup/rework improvement.</td></tr>
+<tr><td>3. Audience MVP</td><td>Prove audience decision efficiency.</td><td>Rank existing audiences using available performance data.</td><td>Analyst validation.</td></tr>
+<tr><td>4. Closed loop</td><td>Connect audience insight to experimentation.</td><td>Audience recommendation → Target experiment → A4T measurement.</td><td>Controlled evidence of lift.</td></tr>
+<tr><td>5. Scale</td><td>Build enterprise capability.</td><td>More tools, templates, governance, monitoring and workflows.</td><td>Sustained adoption and ROI.</td></tr>
+</table>
+</section>
+
+<div class="footer">Adobe Target AI Accelerators • Business Case & Common Architecture • August 2026</div>
+</main></div>
+</body></html>
