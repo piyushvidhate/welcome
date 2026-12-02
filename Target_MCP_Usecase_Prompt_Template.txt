@@ -1,0 +1,144 @@
+Create a new Adobe Target A/B Test activity with the following configuration.
+
+=========================================
+Activity Details
+=========================================
+
+Activity Name:
+Homepage Banner CTA Test
+
+Activity Type:
+A/B Test
+
+Workspace:
+Integrations
+
+Composer:
+Visual Experience Composer (VEC)
+
+Priority:
+100
+
+Reporting Source:
+Adobe Target
+
+=========================================
+Page Targeting
+=========================================
+
+Configure the activity to run only when:
+
+Page URL equals:
+https://demo-apex-bank.netlify.app/
+
+AND
+
+Page URL contains:
+https://demo-apex-bank.netlify.app/
+
+Validate that the URL is accessible before continuing.
+
+=========================================
+Audience
+=========================================
+
+Apply the activity only to visitors whose country is:
+
+India
+
+If an audience named "India" already exists, reuse it.
+Otherwise create a new audience using the Country geo targeting rule.
+
+=========================================
+Traffic Allocation
+=========================================
+
+Control Experience:
+50%
+
+Experience B:
+50%
+
+=========================================
+Experience A
+=========================================
+
+Control
+
+Do not modify the page.
+
+=========================================
+Experience B
+=========================================
+
+Using the Visual Experience Composer, locate the CTA button using the following CSS selector:
+
+#category-home > div.relative.rounded-2xl.md\\:rounded-3xl.overflow-hidden.bg-gradient-to-r.from-blue-500.via-indigo-400.to-amber-100.min-h-\\[320px\\].md\\:min-h-\\[440px\\].flex.items-center.p-6.md\\:p-12.shadow-md > div.relative.max-w-2xl.space-y-4.z-10 > div > a.bg-blue-600.hover\\:bg-blue-700.text-white.text-xs.font-bold.px-5.py-3.rounded-lg.text-center.transition.shadow-md
+
+Validate that exactly one element matches the selector.
+
+Current CTA text:
+Explore Deposit Options
+
+Replace it with:
+
+Open Account Online
+
+Do not modify any other attributes, styling, destination URL, tracking, or surrounding elements.
+
+=========================================
+Goals & Metrics
+=========================================
+
+Primary Goal
+
+Measure clicks on the CTA button using the same selector.
+
+CSS Selector:
+
+#category-home > div.relative.rounded-2xl.md\\:rounded-3xl.overflow-hidden.bg-gradient-to-r.from-blue-500.via-indigo-400.to-amber-100.min-h-\\[320px\\].md\\:min-h-\\[440px\\].flex.items-center.p-6.md\\:p-12.shadow-md > div.relative.max-w-2xl.space-y-4.z-10 > div > a.bg-blue-600.hover\\:bg-blue-700.text-white.text-xs.font-bold.px-5.py-3.rounded-lg.text-center.transition.shadow-md
+
+Secondary Goal
+
+Track page views where the URL equals:
+
+https://demo-apex-bank.netlify.app/
+
+=========================================
+Validation
+=========================================
+
+Before saving the activity:
+
+1. Confirm the workspace exists.
+2. Confirm the URL is reachable.
+3. Confirm the page loads in VEC.
+4. Confirm the selector matches exactly one element.
+5. Confirm the existing CTA text is:
+   "Explore Deposit Options"
+6. Preview Experience B.
+7. Verify only the CTA text changes.
+8. Validate traffic allocation is 50/50.
+9. Validate the audience is Country = India.
+10. Validate reporting source is Adobe Target.
+11. Validate priority is 100.
+
+If any validation fails, stop and explain the reason instead of creating the activity.
+
+=========================================
+Output
+=========================================
+
+After completion, return:
+
+• Activity ID
+• Activity Name
+• Workspace
+• Activity Type
+• Audience
+• Page Targeting Rules
+• Traffic Allocation
+• Experience Summary
+• Goals and Metrics
+• Validation Results
+• Any warnings or recommendations
